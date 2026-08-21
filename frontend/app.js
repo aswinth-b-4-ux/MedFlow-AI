@@ -1,4 +1,4 @@
-const API = 'https://medflow-backend-xxxx.onrender.com/api';
+const API = 'https://medflow-ai-sqyl.onrender.com/api';
 let currentHospital = null;
 let currentVisit = null;
 let selectedDoctorId = null;
