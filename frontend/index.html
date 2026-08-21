@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedFlow AI — Smart Hospital Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+  <img src="logo.png" alt="MedFlow Logo" style="height: 38px; width: auto; vertical-align: middle; margin-right: 10px;">
+  <div><h1>MedFlow AI</h1>
+  <nav id="navTabs" style="display:none;">
+    <button data-view="patient">Patient Portal</button>
+    <button data-view="doctor">Doctor Dashboard</button>
+    <button data-view="admin">Admin Command Center</button>
+  </nav>
+  <div id="apiStatus" class="status-pill err"><span class="dot"></span><span>Checking backend…</span></div>
+</header>
+
+<div class="disclaimer">⚕️ Hackathon decision-support prototype — does not diagnose patients or determine clinical treatment. No database: all data lives in the backend's memory and resets on restart.</div>
+
+<div class="wrap">
+
+  <!-- HOME -->
+  <div class="view active" id="view-home">
+    <div class="hero">
+     <img src="logo.png" alt="MedFlow Logo" style="height: 75px; width: auto; display: block; margin: 0 auto 15px auto;">
+     <h1>MedFlow AI</h1>
+      <p>Choose a portal to explore the live demo</p>
+      <div class="portal-grid">
+        <div class="card portal-card" data-go="patient"><div class="ico">🧑‍⚕️</div><div class="t">Patient Portal</div><div class="d">Register a visit, get an AI-triaged token, track your queue position.</div></div>
+        <div class="card portal-card" data-go="doctor"><div class="ico">🩺</div><div class="t">Doctor Dashboard</div><div class="d">Call next patient, run consultations, collect feedback.</div></div>
+        <div class="card portal-card" data-go="admin"><div class="ico">🏥</div><div class="t">Admin Command Center</div><div class="d">Digital hospital twin, congestion alerts, satisfaction analytics.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATIENT -->
+  <div class="view" id="view-patient">
+    <div class="grid2" style="grid-template-columns:1fr 1fr;">
+      <div class="card form-panel">
+        <h2 class="section">📝 Patient Registration &amp; Triage</h2>
+        <form id="regForm">
+          <div class="field"><label>Hospital</label><select id="fHospital" required></select></div>
+          <div class="field-row">
+            <div class="field"><label>Full Name</label><input id="fName" required placeholder="e.g. Rahul"></div>
+            <div class="field"><label>Age</label><input id="fAge" type="number" required placeholder="e.g. 56"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Gender</label><select id="fGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="field"><label>Phone</label><input id="fPhone" required placeholder="98xxxxxxxx"></div>
+          </div>
+          <div class="field" style="margin-top:10px;"><label>Department</label><select id="fDept" required></select></div>
+          <div class="field" style="margin-top:12px;"><label>Symptom Checklist</label>
+            <div class="symptom-grid" id="symptomGrid">
+              <div class="symptom-chip" data-s="Chest Pain">Chest Pain</div>
+              <div class="symptom-chip" data-s="Difficulty Breathing">Difficulty Breathing</div>
+              <div class="symptom-chip" data-s="Heavy Bleeding">Heavy Bleeding</div>
+              <div class="symptom-chip" data-s="High Fever">High Fever</div>
+              <div class="symptom-chip" data-s="Severe Injury">Severe Injury</div>
+              <div class="symptom-chip" data-s="Mild Headache">Mild Headache</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px;" type="submit">Generate Token</button>
+        </form>
+      </div>
+      <div class="card" id="tokenPanel" style="padding:22px;">
+        <div class="empty">No active token yet. Fill the form and click <b>Generate Token</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCTOR -->
+  <div class="view" id="view-doctor">
+    <div class="grid2">
+      <div class="card" style="padding:14px;" id="doctorList"></div>
+      <div class="card" style="padding:20px;" id="consultPanel"><div class="empty">Select a doctor from the left.</div></div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="view" id="view-admin">
+    <h2 class="section">🏥 Digital Hospital Twin</h2>
+    <div class="twin-grid" id="twinGrid"></div>
+    <div class="summary-row" id="summaryRow"></div>
+    <div class="bottom3">
+      <div class="card"><div class="panel-title"><h2 class="section">⚠️ Congestion Alerts</h2></div><div class="feed" id="congestionFeed"></div></div>
+      <div class="card"><div class="panel-title"><h2 class="section">🚨 Recent Alerts</h2></div><div class="feed" id="alertFeed"></div></div>
+      <div class="card"><div class="panel-title"><h2 class="section">💬 Patient Feedback</h2></div><div class="feed" id="feedbackFeed"></div></div>
+    </div>
+  </div>
+
+  <footer>MedFlow AI · No-database demo build · Backend: Node.js (zero dependencies) · Frontend: plain HTML/JS</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
